@@ -1,4 +1,4 @@
-/* A. AI assistants & LLM systems (A3-A4) */
+/* A. AI assistants & LLM systems (A3-A5) */
 window.PORTFOLIO.cases.push(
     {
       id: "A3", cat: "A", status: "done",
@@ -44,5 +44,28 @@ window.PORTFOLIO.cases.push(
       },
       metric: { v: "90%", l: { ru: "совпадение с эталонной оценкой", ua: "збіг з еталонною оцінкою", en: "agreement with reference scores" } },
       stack: ["n8n", "Binotel API", "Whisper", "LLM agent chains", "Structured Output", "MySQL", "Google Sheets"]
+    },
+    /* UPD 2026-11-27 */
+    {
+      id: "A5", cat: "A", status: "done",
+      title: { ru: "AI-агент продаж, подключённый к SaaS-платформе через хостинг и API", ua: "AI-агент продажів, підключений до SaaS-платформи через хостинг і API", en: "AI sales agent connected to a SaaS platform via hosting and API" },
+      client: { ru: "SaaS-платформа мессенджер-маркетинга, отдел продаж", ua: "SaaS-платформа месенджер-маркетингу, відділ продажів", en: "Messenger-marketing SaaS platform, sales team" },
+      task: {
+        ru: "Лиды открывали оффер в мессенджер-боте и уходили, не оплатив; дожим был одним шаблонным сообщением. Нужен AI-агент, который сам ведёт живой диалог до оплаты или звонка — без доступа к коду платформы, только хостинг, её API, вебхуки и визуальный редактор воронок.",
+        ua: "Ліди відкривали офер у месенджер-боті й ішли, не оплативши; дотиск був одним шаблонним повідомленням. Потрібен AI-агент, який сам веде живий діалог до оплати чи дзвінка — без доступу до коду платформи, лише хостинг, її API, вебхуки й візуальний редактор воронок.",
+        en: "Leads opened an offer in a messenger bot and left without paying; the only follow-up was one templated message. The goal: an AI agent that holds a real conversation until payment or a call — with no access to the platform's code, only hosting, its API, webhooks and the visual funnel editor."
+      },
+      solution: {
+        ru: ["Свой мост Claude ⇄ платформа на PHP (FTP-хостинг, cron): воронка платформы решает «когда» (пауза → «оплатил?» → видеокружок менеджера → старт агента), мост — «что сказать».", "Статусы только из фактов: события заказа и оплаты, ветка «оплата не прошла»; ответ на серию сообщений одним, кнопка оплаты только по просьбе, фильтр исходящих (код, утечки, чужие ссылки и реквизиты), передача менеджеру с резюме.", "MCP-коннектор для Claude руководителя продаж: база знаний с версиями и откатом, полные диалоги и выгрузка, настройки и бюджет, файлы моста — в песочнице, с ролями и проверкой синтаксиса."],
+        ua: ["Власний міст Claude ⇄ платформа на PHP (FTP-хостинг, cron): воронка платформи вирішує «коли» (пауза → «оплатив?» → відеокружечок менеджера → старт агента), міст — «що сказати».", "Статуси лише з фактів: події замовлення й оплати, гілка «оплата не пройшла»; одна відповідь на серію повідомлень, кнопка оплати лише на прохання, фільтр вихідних (код, витоки, чужі посилання й реквізити), передача менеджеру з резюме.", "MCP-конектор для Claude керівника продажів: база знань із версіями й відкатом, повні діалоги й вивантаження, налаштування й бюджет, файли моста — у пісочниці, з ролями й перевіркою синтаксису."],
+        en: ["Own Claude ⇄ platform bridge in PHP (FTP hosting, cron): the platform's funnel decides “when” (pause → paid? → manager's video note → agent start), the bridge decides “what to say”.", "Statuses only from facts: order and payment events, a payment-failed branch; one answer per burst of messages, payment button only on request, an output guard (code, leaks, foreign links and payment details), hand-over to a manager with a summary.", "MCP connector for the head of sales' own Claude: knowledge base with versions and rollback, full dialogs and export, settings and budget, bridge files — sandboxed, with roles and a syntax check."]
+      },
+      result: {
+        ru: "Агент в продакшене в Telegram и WhatsApp, 24/7, ~$0,01 за ответ: рассылка на ~130 лидов обработана примерно за 10 минут и $2. 270 автотестов, каждое изменение — небольшим патчем с бэкапом и независимым ревью. Ведение передано отделу продаж: инструкцию и настройки правят сами через своего Claude. Метод переносится на CRM, helpdesk, e-commerce и конструкторы ботов.",
+        ua: "Агент у продакшні в Telegram і WhatsApp, 24/7, ~$0,01 за відповідь: розсилку на ~130 лідів оброблено приблизно за 10 хвилин і $2. 270 автотестів, кожна зміна — невеликим патчем із бекапом і незалежним рев'ю. Ведення передано відділу продажів: інструкцію й налаштування правлять самі через свого Claude. Метод переноситься на CRM, helpdesk, e-commerce та конструктори ботів.",
+        en: "The agent runs in production on Telegram and WhatsApp, 24/7, at ~$0.01 per reply: a ~130-lead broadcast was processed in about 10 minutes for $2. 270 automated tests, every change shipped as a small patch with a backup and an independent review. Ownership handed to the sales team: they tune the prompt and settings through their own Claude. The method ports to CRMs, helpdesks, e-commerce and bot builders."
+      },
+      metric: { v: "~$0.01", l: { ru: "за ответ агента", ua: "за відповідь агента", en: "per agent reply" } },
+      stack: ["Claude API", "PHP 8", "Webhooks", "REST API", "cron", "MCP", "OAuth 2.1", "Prompt caching"]
     },
 );
