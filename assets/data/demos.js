@@ -9,6 +9,13 @@ window.PORTFOLIO.demos = {
   open: { ru: "Открыть", ua: "Відкрити", en: "Open" },
   toCase: { ru: "К кейсу", ua: "До кейсу", en: "See the case" },
   items: [
+    /* UPD 2026-11-27 */
+    {
+      type: "link", href: "https://github.com/deronmose/ai-agent-saas-bridge", caseId: "A5",
+      kind: { ru: "Кейс на GitHub", ua: "Кейс на GitHub", en: "Case on GitHub" },
+      title: { ru: "AI Agent ⇄ SaaS Bridge", ua: "AI Agent ⇄ SaaS Bridge", en: "AI Agent ⇄ SaaS Bridge" },
+      caption: { ru: "Архитектура, жизненный цикл лида, безопасность, MCP-коннектор управления и гайд по переносу на другие платформы.", ua: "Архітектура, життєвий цикл ліда, безпека, MCP-конектор керування та гайд із перенесення на інші платформи.", en: "Architecture, lead lifecycle, security, the MCP management connector and a porting guide for other platforms." }
+    },
     /* UPD 2026-11-05 */
     {
       type: "link", href: "https://github.com/deronmose/sushi-qc-bot", caseId: "H1",
